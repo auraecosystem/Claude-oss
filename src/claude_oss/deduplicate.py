@@ -5,7 +5,7 @@ from pathlib import Path
 from .format import read_jsonl, write_jsonl
 
 def _normalise(value: str) -> str:
-    return re.sub(r"\\s+", " ", value.casefold()).strip()
+    return re.sub(r"\s+", " ", value.casefold()).strip()
 
 def fingerprint(record: dict) -> str:
     payload = "\n".join(_normalise(str(record.get(k, ""))) for k in ("language", "task", "answer"))
