@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/auraecosystem/Claude.oss/blob/main/schemas/example.schema.json",
+  "title": "Claude OSS Reasoning Example",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "language", "task", "answer"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "language": {"type": "string", "minLength": 2},
+    "task": {"type": "string", "minLength": 1},
+    "plan": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "content"],
+        "properties": {
+          "type": {"enum": ["tool", "code", "command", "note"]},
+          "content": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "observations": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "verification": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "answer": {"type": "string", "minLength": 1},
+    "metadata": {"type": "object"}
+  }
+}
