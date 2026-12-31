@@ -2,7 +2,7 @@
 pip install -e '.[ingest,dev]'
 
 # Import
-claude-oss ingest-hf ORGANIZATION/DATASET \
+claude-oss ingest-hf web4app/DATASET \
   --split train \
   --output data/raw/import.jsonl
 
