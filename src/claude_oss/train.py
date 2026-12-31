@@ -6,9 +6,11 @@ def train_sft(source: str, model_name: str, output_dir: str, max_length: int = 8
               epochs: float = 1, learning_rate: float = 2e-5, batch_size: int = 1,
               gradient_accumulation_steps: int = 8, lora: bool = True,
               trust_remote_code: bool = False) -> str:
+    if max_length < 2 or epochs <= 0 or learning_rate <= 0 or batch_size < 1 or gradient_accumulation_steps < 1:
+        raise ValueError("Training limits must be positive and max_length must be at least 2")
     try:
         from datasets import Dataset
-        from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments, DataCollatorForLanguageModeling
+        from transformers import AutoModelForCausalLM, AutoTokenizer, Trainer, TrainingArguments
         if lora:
             from peft import LoraConfig, get_peft_model, TaskType
     except ImportError as exc:
@@ -19,6 +21,8 @@ def train_sft(source: str, model_name: str, output_dir: str, max_length: int = 8
     tokenizer = AutoTokenizer.from_pretrained(model_name, trust_remote_code=trust_remote_code)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
+    if tokenizer.pad_token_id is None:
+        raise ValueError("Selected tokenizer must define a pad token or EOS token")
     model = AutoModelForCausalLM.from_pretrained(model_name, trust_remote_code=trust_remote_code)
     if lora:
         model = get_peft_model(model, LoraConfig(task_type=TaskType.CAUSAL_LM, r=16,
@@ -26,8 +30,8 @@ def train_sft(source: str, model_name: str, output_dir: str, max_length: int = 8
     rows = []
     for example in examples:
         messages = render_example(example)["messages"]
-        prompt = tokenizer("USER:\\n" + messages[0]["content"] + "\\n\\nASSISTANT:\\n",
-                           add_special_tokens=True, truncation=True, max_length=max_length)
+        prompt = tokenizer("USER:\n" + messages[0]["content"] + "\n\nASSISTANT:\n",
+                           add_special_tokens=True, truncation=True, max_length=max_length - 1)
         answer = tokenizer(messages[1]["content"] + (tokenizer.eos_token or ""),
                            add_special_tokens=False, truncation=True,
                            max_length=max(1, max_length - len(prompt["input_ids"])))
