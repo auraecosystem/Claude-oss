@@ -1,0 +1,35 @@
+dataset:
+  name: claude-oss-reasoning
+  target_language: ru
+  format: jsonl
+  schema: schemas/example.schema.json
+  raw_dir: data/raw
+  processed_dir: data/processed
+  deduplicate_by: id
+
+preprocessing:
+  validation_ratio: 0.05
+  seed: 42
+  require_non_empty_verification: false
+  reject_duplicate_ids: true
+
+training:
+  method: supervised_fine_tuning
+  sequence_length: 8192
+  packing: false
+  # Set model-specific values only after checking the selected model's limits.
+  max_samples: null
+  learning_rate: 0.00002
+  epochs: 1
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  bf16: true
+  gradient_checkpointing: true
+
+evaluation:
+  held_out_split: validation
+  track:
+    - task_accuracy
+    - code_execution_success
+    - verification_consistency
+    - language_quality
