@@ -405,3 +405,5 @@ The source description lists these related resources:
 *Build solutions that can be inspected, tested, and verified.*
 
 </div>
+
+![](https://creativecommons.org/licenses/by/4.0/)
