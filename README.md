@@ -334,7 +334,7 @@ pytest
 pip install -e '.[ingest,dev]'
 
 # Import a dataset you are authorized to use.
-claude-oss ingest-hf ORGANIZATION/DATASET   --split train   --output data/raw/import.jsonl
+claude-oss ingest-hf web4app/DATASET   --split train   --output data/raw/import.jsonl
 
 # Validate and deduplicate.
 claude-oss validate data/raw/import.jsonl
