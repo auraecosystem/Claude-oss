@@ -1,0 +1,15 @@
+training:
+  backend: transformers-trainer
+  model_name: null
+  max_length: 8192
+  epochs: 1
+  learning_rate: 0.00002
+  batch_size: 1
+  gradient_accumulation_steps: 8
+  lora: true
+  trust_remote_code: false
+  output_dir: artifacts/claude-oss-lora
+  notes:
+    - Select a model only after checking its license and architecture.
+    - Check GPU memory and model context limits before training.
+    - Keep validation and test data out of training.
