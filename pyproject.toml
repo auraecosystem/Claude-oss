@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "claude-oss"
-version = "0.1.0"
-description = "Dataset validation and preparation tools for auditable reasoning SFT"
+version = "0.2.0"
+description = "Dataset curation and optional SFT tools for auditable reasoning data"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -14,6 +14,8 @@ dependencies = []
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "jsonschema>=4.21"]
+ingest = ["datasets>=2.18"]
+train = ["datasets>=2.18", "transformers>=4.40", "accelerate>=0.29", "peft>=0.10", "torch>=2.2"]
 
 [project.scripts]
 claude-oss = "claude_oss.cli:main"
