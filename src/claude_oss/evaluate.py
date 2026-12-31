@@ -4,14 +4,13 @@ import re
 from pathlib import Path
 
 def _norm(value: str) -> str:
-    return re.sub(r"\\s+", " ", value.casefold()).strip()
+    return re.sub(r"\s+", " ", value.casefold()).strip()
 
 def evaluate_predictions(path: str) -> dict:
     total = correct = verified = 0
     with Path(path).open(encoding="utf-8") as handle:
         for number, line in enumerate(handle, 1):
-            if not line.strip():
-                continue
+            if not line.strip(): continue
             row = json.loads(line)
             if not isinstance(row.get("answer"), str) or not isinstance(row.get("prediction"), str):
                 raise ValueError(f"line {number}: answer and prediction must be strings")
